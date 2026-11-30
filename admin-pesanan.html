@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kelola Pesanan - Admin Hazel Bites</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/admin.css?v=4" />
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="hamburger-btn" onclick="gantiBilahSisi()" title="Toggle Menu">&#9776;</button>
+      <span class="brand-title">Admin Panel</span>
+      <span class="brand-sub">Hazel Bites</span>
+    </div>
+
+    <div class="profile-wrapper">
+      <button class="profile-circle" onclick="gantiMenuProfil()" title="Akun Admin">AD</button>
+      <div class="profile-dropdown" id="profileDropdown">
+        <div style="font-weight: 700; font-size: 14px; margin-bottom: 2px;">Administrator</div>
+        <div class="admin-email" id="loggedAdminEmail">admin@gmail.com</div>
+        <a href="index.html" class="store-link-btn">Lihat Toko</a>
+        <button class="logout-btn" onclick="logoutAdmin()">Keluar (Logout)</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="admin-body">
+    <div class="sidebar-backdrop" id="sidebarBackdrop" onclick="tutupBilahSisiHp()"></div>
+
+
+    <aside class="sidebar" id="sidebar">
+      <ul class="nav-list">
+        <li class="nav-item" data-tab="produk" onclick="window.location.href='admin-produk.html'">Manajemen Produk</li>
+        <li class="nav-item active" data-tab="pesanan" onclick="window.location.href='admin-pesanan.html'">Kelola Pesanan</li>
+        <li class="nav-item" data-tab="pengguna" onclick="window.location.href='admin-pengguna.html'">Kelola Pengguna</li>
+        <li class="nav-item" data-tab="laporan" onclick="window.location.href='admin-laporan.html'">Laporan Penjualan</li>
+      </ul>
+    </aside>
+
+    <main class="main-content">
+
+      <section id="section-pesanan" class="admin-section">
+        <h1 class="page-title">Kelola Pesanan</h1>
+        <div class="toolbar">
+          <input type="text" id="searchPesanan" class="search-box" placeholder="Cari nama pembeli atau barang..." oninput="tampilPsn()" />
+          <button class="btn-outline" onclick="putarFilterPsn()" id="btnFilterPesanan">Filter</button>
+        </div>
+
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Nama</th>
+                <th>Nama Barang</th>
+                <th>Total</th>
+                <th>Status</th>
+                <th>Detail</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="tbodyPesanan"></tbody>
+          </table>
+        </div>
+
+        <div class="pagination-row" id="pagPesanan"></div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-overlay" id="modalDetailPesanan" onclick="klikLatar(event, 'modalDetailPesanan')">
+    <div class="modal-box wide">
+      <div class="order-modal-header">
+        <div style="font-size: 16px; font-weight: 600;">Kelola Pesanan <span id="detailKode">#KC-88219</span></div>
+        <div style="display: flex; align-items: center; gap: 14px;">
+          <span class="order-badge" id="detailStatusBadge">Diproses</span>
+          <button class="close-x" onclick="tutupModal('modalDetailPesanan')">&times;</button>
+        </div>
+      </div>
+
+      <div class="order-info-grid">
+        <div>
+          <h4>Data Pelanggan</h4>
+          <p>Nama: <span id="detailNama">Gustave</span></p>
+          <p>WhatsApp: <span id="detailWa">085294589849</span></p>
+          <p>Tgl: <span id="detailTgl">10 Februari 2026, 15:40 WIB</span></p>
+        </div>
+        <div>
+          <h4>Pengiriman</h4>
+          <p>Metode: <span id="detailKurir">J&amp;T Reguler</span></p>
+          <p>Alamat: <span id="detailAlamat">Jl. Tanimbar No.14 Kel. Kasin Kec. Klojen Kota Malang</span></p>
+          <p id="detailResiRow" style="display:none; font-weight:600; color: #C04A5E;">No. Resi: <span id="detailResiVal"></span></p>
+        </div>
+      </div>
+
+      <div>
+        <h4 style="font-size: 16px;">Rincian Produk</h4>
+        <div class="order-product-row">
+          <div class="order-product-left">
+            <img id="detailImg" src="images/kastangel-keju.jpg" class="product-thumb" alt="Produk" />
+            <span id="detailBarang" style="font-weight: 500;">Kastangel</span>
+          </div>
+          <span id="detailQty">1X</span>
+          <span id="detailHargaSatuan">Rp. 50.000</span>
+          <span id="detailSubtotal">Rp. 50.000</span>
+        </div>
+
+        <div style="font-weight: 600; font-size: 14px; margin-bottom: 6px;">Ringkasan Pembayaran</div>
+        <div class="payment-row">
+          <span>Subtotal Produk:</span>
+          <span id="paySubtotal">Rp. 50.000</span>
+        </div>
+        <div class="payment-row">
+          <span>Ongkir:</span>
+          <span>Rp. 10.000</span>
+        </div>
+        <div class="payment-total">
+          <span>Total:</span>
+          <span id="payTotal">Rp. 60.000</span>
+        </div>
+        <div style="font-size: 14.5px; margin-top: 6px;">Status Bayar: Lunas (BCA Transfer)</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="modalInputResi" onclick="klikLatarResi(event)">
+    <div class="modal-box modal-resi-box">
+      <button type="button" class="close-x modal-resi-close" onclick="batalModalResi()" title="Tutup">&times;</button>
+      <p class="modal-resi-msg">
+        Sebelum mengubah status menjadi dikirim harap masukan resi terlebih dahulu
+      </p>
+      <div class="modal-field">
+        <label for="inputNomorResi" class="modal-resi-label">Masukkan Resi:</label>
+        <input type="text" id="inputNomorResi" class="modal-resi-input" placeholder="Contoh: JP8829104421" />
+      </div>
+      <div class="modal-resi-actions">
+        <button type="button" class="btn-modal-submit btn-resi-kirim" onclick="konfirmasiKirimResi()">Kirim</button>
+      </div>
+    </div>
+  </div>
+  <script src="js/admin-umum.js?v=8"></script>
+  <script src="js/admin-pesanan.js?v=7"></script>
+</body>
+</html>

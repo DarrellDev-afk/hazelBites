@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Manajemen Produk - Admin Hazel Bites</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/admin.css?v=4" />
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="hamburger-btn" onclick="gantiBilahSisi()" title="Toggle Menu">&#9776;</button>
+      <span class="brand-title">Admin Panel</span>
+      <span class="brand-sub">Hazel Bites</span>
+    </div>
+
+    <div class="profile-wrapper">
+      <button class="profile-circle" onclick="gantiMenuProfil()" title="Akun Admin">AD</button>
+      <div class="profile-dropdown" id="profileDropdown">
+        <div style="font-weight: 700; font-size: 14px; margin-bottom: 2px;">Administrator</div>
+        <div class="admin-email" id="loggedAdminEmail">admin@gmail.com</div>
+        <a href="index.html" class="store-link-btn">Lihat Toko</a>
+        <button class="logout-btn" onclick="logoutAdmin()">Keluar (Logout)</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="admin-body">
+    <div class="sidebar-backdrop" id="sidebarBackdrop" onclick="tutupBilahSisiHp()"></div>
+
+
+    <aside class="sidebar" id="sidebar">
+      <ul class="nav-list">
+        <li class="nav-item active" data-tab="produk" onclick="window.location.href='admin-produk.html'">Manajemen Produk</li>
+        <li class="nav-item" data-tab="pesanan" onclick="window.location.href='admin-pesanan.html'">Kelola Pesanan</li>
+        <li class="nav-item" data-tab="pengguna" onclick="window.location.href='admin-pengguna.html'">Kelola Pengguna</li>
+        <li class="nav-item" data-tab="laporan" onclick="window.location.href='admin-laporan.html'">Laporan Penjualan</li>
+      </ul>
+    </aside>
+
+    <main class="main-content">
+
+      <section id="section-produk" class="admin-section">
+        <h1 class="page-title">Manajemen Produk</h1>
+        <div class="toolbar">
+          <input type="text" id="searchProduk" class="search-box" placeholder="Cari nama produk..." oninput="tampilPrd()" />
+          <button class="btn-outline" onclick="putarFilterPrd()" id="btnFilterProduk">Filter</button>
+          <div class="toolbar-spacer"></div>
+          <button class="btn-outline" id="btnTambahProduk" onclick="bukaModalPrd()">Tambah Produk Baru</button>
+        </div>
+
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Foto Produk</th>
+                <th>Nama Produk</th>
+                <th>Harga</th>
+                <th>Status</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="tbodyProduk"></tbody>
+          </table>
+        </div>
+
+        <div class="pagination-row" id="pagProduk"></div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-overlay" id="modalProduk" onclick="klikLatar(event, 'modalProduk')">
+    <div class="modal-box modal-produk-box">
+      <div class="modal-title-red" id="modalProdukTitle">TAMBAH PRODUK</div>
+      <input type="hidden" id="editProdukId" />
+
+      <div class="modal-field inline-field">
+        <label for="inputNamaProduk">Nama Produk:</label>
+        <input type="text" id="inputNamaProduk" class="modal-line-input" placeholder="Masukkan nama produk..." />
+      </div>
+
+      <div class="modal-field inline-field">
+        <label for="inputVarianProduk">Varian:</label>
+        <input type="text" id="inputVarianProduk" class="modal-line-input" placeholder="Contoh: Toples 500gr" />
+      </div>
+
+      <div class="modal-field inline-field">
+        <label for="inputHargaProduk">Harga:</label>
+        <input type="number" id="inputHargaProduk" class="modal-line-input" placeholder="125000" />
+      </div>
+
+      <div class="modal-field">
+        <label>Status Ketersediaan:</label>
+        <div class="radio-row">
+          <label class="radio-label">
+            <input type="radio" name="statusProduk" value="Ready Stock" checked /> Ready Stock
+          </label>
+          <label class="radio-label">
+            <input type="radio" name="statusProduk" value="Pre Order" /> Pre Order
+          </label>
+        </div>
+      </div>
+
+      <div class="modal-field">
+        <label>Foto Produk:</label>
+        <div class="file-upload-row">
+          <label class="file-btn" for="inputFotoProduk">Pilih File</label>
+          <input type="file" id="inputFotoProduk" accept="image/*" style="display: none;" onchange="pratinjauFoto(event)" />
+          <span id="fotoFileName" class="file-name-label"></span>
+        </div>
+      </div>
+
+      <div class="modal-field">
+        <label for="inputDeskripsiProduk">Deskripsi Produk</label>
+        <input type="text" id="inputDeskripsiProduk" class="modal-text-input desc-box" placeholder="Tulis deskripsi singkat produk..." />
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn-modal-cancel" onclick="tutupModal('modalProduk')">Batal</button>
+        <button type="button" class="btn-modal-submit" id="btnSubmitProduk" onclick="simpanPrd()">Tambahkan</button>
+      </div>
+    </div>
+  </div>
+  <script src="js/admin-umum.js?v=8"></script>
+  <script src="js/admin-produk.js?v=7"></script>
+</body>
+</html>
